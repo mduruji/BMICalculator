@@ -7,14 +7,19 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.material3.Button
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextField
+import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -50,7 +55,9 @@ fun BMICalculatorDisplay() {
     ElevatedCard (
         modifier = Modifier
                     .height(300.dp)
-                    .width(300.dp)
+                    .width(300.dp),
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.secondaryContainer)
     ) {
         Box(
             modifier = Modifier.fillMaxSize(),
@@ -74,6 +81,40 @@ fun BMICalculatorDisplay() {
                 )
             }
         }
+    }
+
+    Spacer(modifier = Modifier.height(16.dp))
+
+    TextField(
+        colors = TextFieldDefaults.colors(
+            unfocusedContainerColor = MaterialTheme.colorScheme.secondaryContainer,
+        ),
+        value = "",
+        onValueChange = {
+            // Variable change
+        },
+        label = { Text("Weight") },
+    )
+
+    Spacer(modifier = Modifier.height(4.dp))
+
+    TextField(
+        colors = TextFieldDefaults.colors(
+            unfocusedContainerColor = MaterialTheme.colorScheme.secondaryContainer,
+        ),
+        value = "",
+        onValueChange = {
+            // Variable change
+        },
+        label = { Text("Height") }
+    )
+
+    Spacer(modifier = Modifier.height(2.dp))
+
+    Button(onClick = {
+        // BMI calculation
+    }) {
+        Text(text = "Calculate BMI")
     }
 }
 
