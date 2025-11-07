@@ -21,6 +21,11 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
@@ -50,8 +55,23 @@ class MainActivity : ComponentActivity() {
     }
 }
 
+fun calculateBMI(weight: String, height: String): Float {
+    return weight.toFloat() / (height.toFloat() * height.toFloat())
+}
+
+@Preview(showBackground = true)
 @Composable
 fun BMICalculatorDisplay() {
+    var bmi by remember {mutableFloatStateOf(0f)}
+    var weight by remember {mutableStateOf("")}
+    var height by remember {mutableStateOf("")}
+    val bmiCategory = when {
+        bmi < 18.5 -> "Underweight"
+        bmi < 25 -> "Normal weight"
+        bmi < 30 -> "Overweight"
+        else -> "Obese"
+    }
+
     ElevatedCard (
         modifier = Modifier
                     .height(300.dp)
@@ -72,11 +92,11 @@ fun BMICalculatorDisplay() {
                     style = MaterialTheme.typography.displayLarge
                 )
                 Text(
-                    text = "25.5",
+                    text = "%.2f".format(bmi),
                     style = MaterialTheme.typography.headlineLarge
                 )
                 Text(
-                    text = "Overweight",
+                    text = bmiCategory,
                     style = MaterialTheme.typography.bodyLarge
                 )
             }
@@ -89,9 +109,9 @@ fun BMICalculatorDisplay() {
         colors = TextFieldDefaults.colors(
             unfocusedContainerColor = MaterialTheme.colorScheme.secondaryContainer,
         ),
-        value = "",
+        value = weight,
         onValueChange = {
-            // Variable change
+            weight = it
         },
         label = { Text("Weight") },
     )
@@ -102,9 +122,9 @@ fun BMICalculatorDisplay() {
         colors = TextFieldDefaults.colors(
             unfocusedContainerColor = MaterialTheme.colorScheme.secondaryContainer,
         ),
-        value = "",
+        value = height,
         onValueChange = {
-            // Variable change
+            height = it
         },
         label = { Text("Height") }
     )
@@ -113,6 +133,9 @@ fun BMICalculatorDisplay() {
 
     Button(onClick = {
         // BMI calculation
+        if (weight.isNotEmpty() && height.isNotEmpty()) {
+            bmi = calculateBMI(weight, height)
+        }
     }) {
         Text(text = "Calculate BMI")
     }
@@ -121,7 +144,8 @@ fun BMICalculatorDisplay() {
 @Preview(showBackground = true)
 @Composable
 fun GreetingPreview() {
-    BMICalculatorTheme {
+    BMICalculatorTheme (){
+        BMICalculatorDisplay()
 
     }
 }
